@@ -1,23 +1,21 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import WhyChooseUs from "@/components/WhyChooseUs";
-import MenuSection from "@/components/MenuSection";
-import HowToOrder from "@/components/HowToOrder";
-import Testimonials from "@/components/Testimonials";
-import Footer from "@/components/Footer";
+"use client";
 
-export default function Home() {
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+
+export default function RootPage() {
+  const router = useRouter();
+
+  useEffect(() => {
+    router.push("/customer");
+  }, [router]);
+
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main>
-        <Hero />
-        <WhyChooseUs />
-        <MenuSection />
-        <HowToOrder />
-        <Testimonials />
-      </main>
-      <Footer />
+    <div className="min-h-screen flex items-center justify-center">
+      <div className="text-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#006D33] mx-auto mb-4"></div>
+        <p className="text-gray-600">Redirecting...</p>
+      </div>
     </div>
   );
 }
