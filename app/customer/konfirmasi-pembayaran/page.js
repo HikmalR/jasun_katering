@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ref, onValue } from "firebase/database";
@@ -10,7 +10,9 @@ import { getOrderById } from "@/lib/orders";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-export default function KonfirmasiPembayaranPage() {
+export const dynamic = 'force-dynamic';
+
+function KonfirmasiPembayaranContent() {
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
   const [orderData, setOrderData] = useState(null);
@@ -206,5 +208,20 @@ export default function KonfirmasiPembayaranPage() {
 
       <Footer />
     </div>
+  );
+}
+
+export default function KonfirmasiPembayaranPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#006D33] mx-auto mb-4"></div>
+          <p className="text-gray-600">Memuat...</p>
+        </div>
+      </div>
+    }>
+      <KonfirmasiPembayaranContent />
+    </Suspense>
   );
 }

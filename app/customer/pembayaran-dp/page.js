@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
@@ -13,9 +13,11 @@ import Footer from "@/components/Footer";
 import ConfirmModal from "@/components/ConfirmModal";
 import InfoModal from "@/components/InfoModal";
 
+export const dynamic = 'force-dynamic';
+
 const DP_COUNTDOWN_SECONDS = 45 * 60;
 
-export default function PembayaranDPPage() {
+function PembayaranDPContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user, loading: authLoading } = useAuth();
@@ -721,5 +723,20 @@ export default function PembayaranDPPage() {
 
       <Footer />
     </div>
+  );
+}
+
+export default function PembayaranDPPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#006D33] mx-auto mb-4"></div>
+          <p className="text-gray-600">Memuat...</p>
+        </div>
+      </div>
+    }>
+      <PembayaranDPContent />
+    </Suspense>
   );
 }

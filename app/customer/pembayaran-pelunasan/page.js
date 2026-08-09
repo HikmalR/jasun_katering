@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
@@ -10,7 +10,9 @@ import { database } from "@/lib/firebase";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-export default function PembayaranPelunasanPage() {
+export const dynamic = 'force-dynamic';
+
+function PembayaranPelunasanContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user, loading: authLoading } = useAuth();
@@ -550,5 +552,20 @@ export default function PembayaranPelunasanPage() {
 
       <Footer />
     </div>
+  );
+}
+
+export default function PembayaranPelunasanPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#006D33] mx-auto mb-4"></div>
+          <p className="text-gray-600">Memuat...</p>
+        </div>
+      </div>
+    }>
+      <PembayaranPelunasanContent />
+    </Suspense>
   );
 }
