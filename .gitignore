@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+build-*.txt
 
 # debug
 npm-debug.log*
