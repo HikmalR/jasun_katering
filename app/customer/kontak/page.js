@@ -8,7 +8,7 @@ export default function KontakPage() {
   const contactInfo = {
     address: {
       title: "Alamat Utama",
-      content: "Jl. Gondang No.b5/22, RT.003/RW.004, Cimuning, Kec. Mustika Jaya, Kota Bks, Jawa Barat 17155"
+      content: "Jl. Gondang, RT.003/RW.004, Cimuning, Kec. Mustika Jaya, Kota Bks, Jawa Barat 17155"
     },
     phone: {
       title: "WhatsApp & Telepon",
@@ -123,7 +123,7 @@ export default function KontakPage() {
             
             <div className="rounded-3xl overflow-hidden shadow-lg" style={{ height: '450px' }}>
               <iframe
-                src="https://maps.app.goo.gl/orbcvSBPz1P89wwK7"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d991.3953585477358!2d107.03513655281742!3d-6.318581287387454!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6991bc0c0a4e1d%3A0x8ae384efeb7d5133!2sWARUNG%20LESEHAN%20Rizki!5e0!3m2!1sid!2sid!4v1786383345387!5m2!1sid!2sid"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
