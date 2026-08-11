@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { useAuth } from "@/lib/auth-context";
 import { uploadToCloudinary } from "@/lib/cloudinary";
 import { uploadPaymentProof, updatePaymentMethod, updateOrderStatus, getOrderById, deleteOrder } from "@/lib/orders";
@@ -232,7 +233,7 @@ function PembayaranDPContent() {
   };
 
   const handleCopyAccountNumber = () => {
-    navigator.clipboard.writeText("8820394851");
+    navigator.clipboard.writeText("1670001170959");
     alert("Nomor rekening berhasil disalin!");
   };
 
@@ -467,11 +468,11 @@ function PembayaranDPContent() {
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
                             <div className="bg-white p-2 rounded">
-                              <span className="font-bold text-blue-600 text-lg">BCA</span>
+                              <span className="font-bold text-blue-600 text-lg">Mandiri</span>
                             </div>
                             <div>
-                              <p className="text-2xl font-bold text-gray-900">8820394851</p>
-                              <p className="text-sm text-gray-600">a.n Jasun Katering</p>
+                              <p className="text-2xl font-bold text-gray-900">1-670-001-170959</p>
+                              <p className="text-sm text-gray-600">a.n Warti Sugiarti</p>
                             </div>
                           </div>
                           <button
@@ -490,7 +491,7 @@ function PembayaranDPContent() {
                         <ol className="space-y-3">
                           <li className="flex gap-3">
                             <span className="flex-shrink-0 w-6 h-6 bg-[#006D33] text-white rounded-full flex items-center justify-center text-sm font-semibold">1</span>
-                            <p className="text-gray-700">Lakukan transfer sesuai nominal yang tertera (Rp {dpAmount.toLocaleString('id-ID')}) ke rekening BCA di atas.</p>
+                            <p className="text-gray-700">Lakukan transfer sesuai nominal yang tertera (Rp {dpAmount.toLocaleString('id-ID')}) ke rekening Mandiri di atas.</p>
                           </li>
                           <li className="flex gap-3">
                             <span className="flex-shrink-0 w-6 h-6 bg-[#006D33] text-white rounded-full flex items-center justify-center text-sm font-semibold">2</span>
@@ -504,14 +505,57 @@ function PembayaranDPContent() {
                       </div>
                     </div>
                   ) : (
-                    <div className="text-center py-12">
-                      <div className="w-64 h-64 mx-auto bg-gray-100 rounded-lg flex items-center justify-center mb-4">
-                        <svg className="w-48 h-48 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
-                        </svg>
+                    <div className="space-y-6">
+                      <div className="flex flex-col items-center">
+                        <div className="bg-white p-4 rounded-xl shadow-lg mb-4">
+                          <Image
+                            src="/png/qris.jpg"
+                            alt="QRIS Warung Nasi Jasund"
+                            width={300}
+                            height={300}
+                            className="rounded-lg"
+                            priority
+                          />
+                        </div>
+                        <div className="text-center mb-4">
+                          <p className="text-gray-600 mb-1">Scan QR Code menggunakan aplikasi mobile banking Anda</p>
+                          <p className="text-lg font-bold text-[#006D33]">Nominal: Rp {dpAmount.toLocaleString('id-ID')}</p>
+                        </div>
                       </div>
-                      <p className="text-gray-600">Scan QR Code menggunakan aplikasi mobile banking Anda</p>
-                      <p className="text-sm text-gray-500 mt-2">Nominal: Rp {dpAmount.toLocaleString('id-ID')}</p>
+
+                      <div>
+                        <h3 className="font-bold text-gray-900 mb-3">Instruksi Pembayaran QRIS:</h3>
+                        <ol className="space-y-3">
+                          <li className="flex gap-3">
+                            <span className="flex-shrink-0 w-6 h-6 bg-[#006D33] text-white rounded-full flex items-center justify-center text-sm font-semibold">1</span>
+                            <p className="text-gray-700">Buka aplikasi e-wallet Anda (GoPay, OVO, Dana, ShopeePay, dll)</p>
+                          </li>
+                          <li className="flex gap-3">
+                            <span className="flex-shrink-0 w-6 h-6 bg-[#006D33] text-white rounded-full flex items-center justify-center text-sm font-semibold">2</span>
+                            <p className="text-gray-700">Pilih menu "Scan QR" atau "Bayar dengan QRIS"</p>
+                          </li>
+                          <li className="flex gap-3">
+                            <span className="flex-shrink-0 w-6 h-6 bg-[#006D33] text-white rounded-full flex items-center justify-center text-sm font-semibold">3</span>
+                            <p className="text-gray-700">Scan QR Code di atas menggunakan kamera HP Anda</p>
+                          </li>
+                          <li className="flex gap-3">
+                            <span className="flex-shrink-0 w-6 h-6 bg-[#006D33] text-white rounded-full flex items-center justify-center text-sm font-semibold">4</span>
+                            <p className="text-gray-700">Masukkan nominal pembayaran: <strong>Rp {dpAmount.toLocaleString('id-ID')}</strong></p>
+                          </li>
+                          <li className="flex gap-3">
+                            <span className="flex-shrink-0 w-6 h-6 bg-[#006D33] text-white rounded-full flex items-center justify-center text-sm font-semibold">5</span>
+                            <p className="text-gray-700">Konfirmasi pembayaran dan tunggu notifikasi sukses</p>
+                          </li>
+                          <li className="flex gap-3">
+                            <span className="flex-shrink-0 w-6 h-6 bg-[#006D33] text-white rounded-full flex items-center justify-center text-sm font-semibold">6</span>
+                            <p className="text-gray-700">Screenshot bukti pembayaran dari aplikasi Anda</p>
+                          </li>
+                          <li className="flex gap-3">
+                            <span className="flex-shrink-0 w-6 h-6 bg-[#006D33] text-white rounded-full flex items-center justify-center text-sm font-semibold">7</span>
+                            <p className="text-gray-700">Unggah bukti pembayaran pada kolom di bawah ini</p>
+                          </li>
+                        </ol>
+                      </div>
                     </div>
                   )}
                 </div>
