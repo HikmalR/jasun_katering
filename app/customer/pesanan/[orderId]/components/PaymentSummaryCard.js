@@ -86,20 +86,6 @@ export default function PaymentSummaryCard({ orderData }) {
             <span className="text-xs text-gray-600">Dibayar {formatDate(dpPaidAt)}</span>
             <span className="text-lg font-bold text-gray-900">{formatCurrency(dpAmount)}</span>
           </div>
-          {dpProofUrl && (
-            <a
-              href={dpProofUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              download
-              className="flex items-center justify-center gap-2 w-full px-3 py-2 mt-2 bg-white border border-gray-300 text-gray-700 text-sm rounded-lg hover:bg-gray-50 transition-colors"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              Download Bukti DP
-            </a>
-          )}
         </div>
 
         <div className="bg-gray-50 rounded-lg p-4">
@@ -115,20 +101,6 @@ export default function PaymentSummaryCard({ orderData }) {
             </span>
             <span className="text-lg font-bold text-gray-900">{formatCurrency(remainingAmount)}</span>
           </div>
-          {fullProofUrl && (
-            <a
-              href={fullProofUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              download
-              className="flex items-center justify-center gap-2 w-full px-3 py-2 mt-2 bg-white border border-gray-300 text-gray-700 text-sm rounded-lg hover:bg-gray-50 transition-colors"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              Download Bukti Pelunasan
-            </a>
-          )}
         </div>
       </div>
 
